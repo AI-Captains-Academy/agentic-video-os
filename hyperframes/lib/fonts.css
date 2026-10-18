@@ -1,0 +1,8 @@
+/* Brand fonts for HyperFrames clips (SIL OFL, copied from jordan-urbs-remotion/public/fonts).
+   HF lint wants @font-face IN the clip file, so clips paste the block from templates/clip.html.
+   This file is the reference copy. */
+@font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; }

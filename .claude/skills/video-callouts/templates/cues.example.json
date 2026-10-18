@@ -1,0 +1,36 @@
+{
+  "fps": 30,
+  "cues": [
+    {
+      "text": "short punch phrase",
+      "style": "rect",
+      "anchor": "upper-center",
+      "caret": "",
+      "inSec": 1.2,
+      "outSec": 5.0
+    },
+    {
+      "text": "command-line beat",
+      "style": "cmd",
+      "anchor": "upper-right",
+      "caret": "↑",
+      "inSec": 8.0,
+      "outSec": 12.0
+    }
+  ],
+  "plans": [
+    {
+      "kind": "plan",
+      "title": "What we'll build",
+      "anchor": "upper-right",
+      "inSec": 47.0,
+      "outSec": 74.0,
+      "steps": [
+        { "label": "Step one", "revealSec": 48.0 },
+        { "label": "Step two", "revealSec": 55.0 },
+        { "label": "Step three", "revealSec": 62.0 },
+        { "label": "Step four", "revealSec": 66.0 }
+      ]
+    }
+  ]
+}

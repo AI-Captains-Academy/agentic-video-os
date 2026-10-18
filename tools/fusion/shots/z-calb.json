@@ -1,0 +1,140 @@
+{
+ "name": "Z_CalB",
+ "note": "Inter Text+ size calibration (M4 probe 2): one line per weight/size, white on black, left anchored. Bottom: multi-run text with a trailing space (Inter and mono) and a monoChip port with a tail.",
+ "fps": 23.976,
+ "frames": 120,
+ "motion": false,
+ "background": "#000000",
+ "elements": [
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 95,
+    "font-family": "$sans",
+    "font-size": 28,
+    "font-weight": 600,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 158,
+    "font-family": "$sans",
+    "font-size": 48,
+    "font-weight": 600,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 254,
+    "font-family": "$sans",
+    "font-size": 72,
+    "font-weight": 600,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 401,
+    "font-family": "$sans",
+    "font-size": 110,
+    "font-weight": 600,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 496,
+    "font-family": "$mono",
+    "font-size": 32,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 579,
+    "font-family": "$mono",
+    "font-size": 64,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 780,
+    "font-family": "$sans",
+    "font-size": 64,
+    "font-weight": 600,
+    "fill": "#FFFFFF"
+   },
+   "kids": [
+    {
+     "svg": "tspan",
+     "content": "Shipping is "
+    },
+    {
+     "svg": "tspan",
+     "attrs": {
+      "fill": "$lime"
+     },
+     "content": "free."
+    }
+   ]
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 880,
+    "font-family": "$mono",
+    "font-size": 32,
+    "fill": "#FFFFFF"
+   },
+   "kids": [
+    {
+     "svg": "tspan",
+     "content": "draft 1 \u00b7 "
+    },
+    {
+     "svg": "tspan",
+     "attrs": {
+      "fill": "$lime"
+     },
+     "content": "feels finished"
+    }
+   ]
+  },
+  {
+   "port": "monoChip",
+   "name": "Chip",
+   "x": 1000,
+   "y": 870,
+   "label": "draft 1 \u00b7 ",
+   "tail": "feels finished",
+   "anchor": "start",
+   "dot": "none",
+   "fill": "#000000"
+  }
+ ]
+}

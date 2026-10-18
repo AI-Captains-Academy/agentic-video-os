@@ -1,0 +1,14 @@
+{
+  "name": "video-os-hyperframes",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames side of the agentic video workspace. One folder per clip under clips/. Shared kit in lib/ (bk.js is generated from ../kit).",
+  "scripts": {
+    "new": "bash ../tools/new-hf-clip.sh",
+    "kit": "node ../kit/build.mjs",
+    "preview": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.8.150 preview --background",
+    "check": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.8.150 check",
+    "snapshot": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.8.150 snapshot",
+    "render": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.8.150 render"
+  }
+}

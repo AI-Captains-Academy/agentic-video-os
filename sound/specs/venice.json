@@ -1,0 +1,5 @@
+{
+  "note": "Venice-generated sounds. Run: node sound/scripts/gen-venice.mjs [--quote] [--only=id,id] [--budget=5]. Raw downloads land in sound/raw/<id>.<ext>; build-library.mjs normalizes them into sound/library/. Prompts describe ORIGINAL sounds; no artist/brand names. Keep stings <= 5 s. Add one item per sound you want to generate.",
+  "budgetUsd": 5,
+  "items": []
+}

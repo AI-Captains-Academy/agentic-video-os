@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  HyperFrames clip template.
+  Scaffold with: bash tools/new-hf-clip.sh <name>   (copies this file + symlinks lib/ assets/ beats)
+  Rules: docs/MOTION-LANGUAGE.md · docs/SOUND-DESIGN.md · .claude/skills/hyperframes-clip
+  - Author at 1920x1080. render(t) is a pure function of t (seconds).
+  - Every on-screen element: enter → idle (subtle) → exit. Use BK.life().
+  - Every important entrance has a cue in beats.json (same id the code reads with B("id")).
+  - Colors below mirror kit/src/brand.ts — swap them (and the fonts) when you set your palette.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/bk.js"></script>
+    <script src="lib/hf-kit.js"></script>
+    <script src="beats.js"></script>
+    <script src="lib/manifest.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B0D12; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; color: #EDEFF5; }
+      .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      .abs { position: absolute; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1920" data-height="1080">
+      <!-- hf-cues:begin --><!-- hf-cues:end -->
+      <svg id="bg" class="layer" viewBox="0 0 1920 1080"></svg>
+      <div id="stage" class="layer">
+        <!-- your DOM elements here -->
+      </div>
+      <svg id="fx" class="layer" viewBox="0 0 1920 1080"></svg>
+    </div>
+    <script>
+      const B = BK.beats(BEATS);
+      window.__timelines["main"] = HFK.scene({
+        id: "main",
+        duration: BEATS.duration,
+        sheet: BEATS,
+        manifest: window.SFX_MANIFEST,
+        render(t) {
+          HFK.svg("#bg", BK.houseBg(t));
+          HFK.look("#stage", BK.camera(t, { dur: BEATS.duration }));
+          // HFK.look("#title", BK.life(t, { at: B("title-in"), enter: "rise", idle: "float" }));
+          HFK.svg("#fx", []);
+        },
+      });
+    </script>
+  </body>
+</html>

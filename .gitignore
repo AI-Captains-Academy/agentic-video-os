@@ -1,0 +1,25 @@
+# deps / builds
+node_modules/
+**/out/
+**/renders/
+**/.hyperframes/
+*.log
+# secrets
+.env
+**/.env
+# OS
+.DS_Store
+# your raw media library (large .mov/.mp4) — referenced, never versioned
+media/
+# scratch
+.tmp/
+# caches
+.remotion/
+.opencode/node_modules/
+# generated
+kit/dist/
+hyperframes/lib/bk.js
+hyperframes/lib/manifest.js
+**/snapshots/
+**/beats.js
+out/

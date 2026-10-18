@@ -1,0 +1,106 @@
+{
+ "name": "Z_CalA",
+ "note": "Inter Text+ size calibration (M4 probe 2): one line per weight/size, white on black, left anchored.",
+ "fps": 23.976,
+ "frames": 120,
+ "motion": false,
+ "background": "#000000",
+ "elements": [
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 95,
+    "font-family": "$sans",
+    "font-size": 28,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 158,
+    "font-family": "$sans",
+    "font-size": 48,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 254,
+    "font-family": "$sans",
+    "font-size": 72,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 401,
+    "font-family": "$sans",
+    "font-size": 110,
+    "font-weight": 400,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 449,
+    "font-family": "$sans",
+    "font-size": 28,
+    "font-weight": 500,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 512,
+    "font-family": "$sans",
+    "font-size": 48,
+    "font-weight": 500,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 608,
+    "font-family": "$sans",
+    "font-size": 72,
+    "font-weight": 500,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  },
+  {
+   "svg": "text",
+   "attrs": {
+    "x": 80,
+    "y": 755,
+    "font-family": "$sans",
+    "font-size": 110,
+    "font-weight": 500,
+    "fill": "#FFFFFF"
+   },
+   "content": "Shipping 1,284,000 views."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "video-callouts",
+  "version": "1.0.0",
+  "description": "Remotion composition: animated callout chips + build-on roadmap panel in a configurable brand style, rendered as a transparent overlay track for talking-head videos.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "bash render.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.0",
+    "zod": "3.22.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.5.0"
+  }
+}

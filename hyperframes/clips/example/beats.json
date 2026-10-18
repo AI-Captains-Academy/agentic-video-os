@@ -1,0 +1,14 @@
+{
+  "id": "example",
+  "fps": 30,
+  "duration": 6,
+  "bpm": 110,
+  "cues": [
+    {
+      "id": "open",
+      "t": 0.6,
+      "sfx": "whoosh-swipe",
+      "note": "opening whoosh (seeded CC0 example \u2014 source more with sound-sourcing)"
+    }
+  ]
+}

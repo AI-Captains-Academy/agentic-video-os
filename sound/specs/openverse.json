@@ -1,0 +1,14 @@
+{
+  "note": "Sounds sourced from Openverse (CC-licensed). fetch via sound/scripts/openverse.mjs. license+attribution ride into library/manifest.json — CC-BY works need a credit line.",
+  "items": [
+    {
+      "id": "whoosh-swipe",
+      "cat": "whoosh",
+      "hit": "peak",
+      "desc": "Swipe Whoosh",
+      "license": "cc0",
+      "attribution": "\"Swipe Whoosh\" by qubodup — CC0 — https://freesound.org/people/qubodup/sounds/60007",
+      "openverseId": "b7ae7822-8ec5-4a82-b6f8-d539b51caa61"
+    }
+  ]
+}

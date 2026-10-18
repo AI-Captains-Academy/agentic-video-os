@@ -1,0 +1,11 @@
+{
+  "id": "example",
+  "fps": 30,
+  "duration": 8,
+  "bpm": 110,
+  "cues": [
+    { "id": "title-in", "t": 0.6, "sfx": "whoosh-swipe", "gain": -2, "note": "title words land" },
+    { "id": "seam", "t": 4.6, "sfx": "whoosh-swipe", "note": "caretWipe crosses the frame" },
+    { "id": "card-in", "t": 5.3, "sfx": "whoosh-swipe", "gain": -4, "pan": 0.2, "note": "card pops on the right" }
+  ]
+}

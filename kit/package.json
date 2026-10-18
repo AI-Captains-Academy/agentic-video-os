@@ -1,0 +1,11 @@
+{
+  "name": "bk-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared motion + cue kit for Remotion and HyperFrames (agentic video workspace).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json"
+  }
+}

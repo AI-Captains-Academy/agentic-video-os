@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  fusion-shots — a PREVIEW / PROOF clip, not a deliverable (no sound). GENERATED from tools/fusion/fusion-shots.html by
+  tools/fusion/build-comp.mjs: it draws every built shot spec (shots.js) with the JS reference (BK.fusion.shotAt), one
+  shot per segment. Look at a shot here before Resolve; its snapshots are what the Resolve renders are measured against
+  (tools/fusion/m4-measure.py). Snapshot times per shot: times.json.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/bk.js"></script>
+    <script src="lib/hf-kit.js"></script>
+    <script src="shots.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <svg id="fx" class="layer" viewBox="0 0 1920 1080"></svg>
+    </div>
+    <script>
+      const M = window.M4;
+      const trees = M.shots.map((s) => BK.fusion.shotTree(s));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = HFK.scene({
+        id: "main",
+        duration: 4,
+        render(t) {
+          const i = Math.min(M.shots.length - 1, Math.floor(t / M.seg)), s = M.shots[i];
+          const f = Math.min(s.frames - 1, (t - i * M.seg) * s.fps);
+          HFK.svg("#fx", BK.fusion.shotAt(s, trees[i], f));
+        },
+      });
+    </script>
+  </body>
+</html>
