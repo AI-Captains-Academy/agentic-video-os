@@ -1,0 +1,304 @@
+{
+  "id": "promo60",
+  "fps": 30,
+  "duration": 58,
+  "bpm": 110,
+  "cues": [
+    {
+      "id": "open",
+      "t": 0.45,
+      "sting": "sting-open-soft",
+      "note": "opener under the brand chip"
+    },
+    {
+      "id": "brand-in",
+      "t": 0.6,
+      "note": "brand chip rises (covered by the opener)"
+    },
+    {
+      "id": "hook-in",
+      "t": 1.2,
+      "sfx": "swish",
+      "gain": -2,
+      "note": "hook line 1 words rise"
+    },
+    {
+      "id": "hook-accent",
+      "t": 2.0,
+      "sfx": "swish-up",
+      "gain": -3,
+      "note": "hook line 2 in the accent"
+    },
+    {
+      "id": "beacon",
+      "t": 2.9,
+      "sfx": "blip",
+      "pan": 0.5,
+      "note": "beacon lights on the right"
+    },
+    {
+      "id": "hook-sub",
+      "t": 3.8,
+      "sfx": "tick-soft",
+      "gain": -3,
+      "note": "sub line"
+    },
+    {
+      "id": "seam1",
+      "t": 8.4,
+      "sfx": "scan",
+      "note": "scanReveal seam",
+      "seam": "scanReveal"
+    },
+    {
+      "id": "demo-title",
+      "t": 9.3,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: the product in action"
+    },
+    {
+      "id": "channel-in",
+      "t": 10.2,
+      "sfx": "pop-low",
+      "note": "channel window pops"
+    },
+    {
+      "id": "msg-ask",
+      "t": 11.3,
+      "sfx": "notify",
+      "pan": -0.2,
+      "note": "request message arrives"
+    },
+    {
+      "id": "msg-reply",
+      "t": 12.9,
+      "sfx": "notify",
+      "gain": -3,
+      "pan": 0.1,
+      "note": "reply starts"
+    },
+    {
+      "id": "reply-typing",
+      "t": 13.3,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -8,
+      "note": "reply types on"
+    },
+    {
+      "id": "reply-done",
+      "t": 16.4,
+      "sfx": "confirm",
+      "note": "check: the result line"
+    },
+    {
+      "id": "seam2",
+      "t": 18.4,
+      "sfx": "rev-swell",
+      "note": "glowPush seam",
+      "seam": "glowPush"
+    },
+    {
+      "id": "steps-title",
+      "t": 19.3,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: how it works"
+    },
+    {
+      "id": "step1",
+      "t": 20.3,
+      "sfx": "tick",
+      "pan": -0.7,
+      "note": "step 1"
+    },
+    {
+      "id": "step2",
+      "t": 20.9,
+      "sfx": "tick",
+      "pan": -0.4,
+      "note": "step 2"
+    },
+    {
+      "id": "step3",
+      "t": 21.5,
+      "sfx": "tick",
+      "pan": -0.1,
+      "note": "step 3"
+    },
+    {
+      "id": "step4",
+      "t": 22.1,
+      "sfx": "tick",
+      "pan": 0.1,
+      "note": "step 4 (secondary accent)"
+    },
+    {
+      "id": "step5",
+      "t": 22.7,
+      "sfx": "tick",
+      "pan": 0.4,
+      "note": "step 5 (warm accent)"
+    },
+    {
+      "id": "step6",
+      "t": 23.3,
+      "sfx": "tick",
+      "pan": 0.7,
+      "note": "step 6"
+    },
+    {
+      "id": "route",
+      "t": 24.3,
+      "sfx": "scan",
+      "gain": -2,
+      "note": "the route draws through every step"
+    },
+    {
+      "id": "steps-note",
+      "t": 25.4,
+      "sfx": "blip-up",
+      "gain": -2,
+      "note": "note under the steps"
+    },
+    {
+      "id": "steps-done",
+      "t": 27.0,
+      "sfx": "confirm",
+      "pan": 0.7,
+      "note": "done badge on the last step"
+    },
+    {
+      "id": "seam3",
+      "t": 29.6,
+      "sfx": "cell-fill",
+      "note": "blockWipe seam",
+      "seam": "blockWipe"
+    },
+    {
+      "id": "proof-title",
+      "t": 30.5,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: results"
+    },
+    {
+      "id": "proof-panel",
+      "t": 31.3,
+      "sfx": "slide",
+      "note": "results panel rises"
+    },
+    {
+      "id": "proof1",
+      "t": 32.2,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -9,
+      "note": "line 1 types"
+    },
+    {
+      "id": "proof2",
+      "t": 33.6,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -9,
+      "note": "line 2 types"
+    },
+    {
+      "id": "proof3",
+      "t": 35.0,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -9,
+      "note": "line 3 types"
+    },
+    {
+      "id": "proof4",
+      "t": 36.4,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -9,
+      "note": "line 4 types"
+    },
+    {
+      "id": "proof-stamp",
+      "t": 38.2,
+      "sfx": "thump",
+      "note": "stamp slams in"
+    },
+    {
+      "id": "seam4",
+      "t": 40.4,
+      "sfx": "swish",
+      "note": "slidePush seam",
+      "seam": "slidePush"
+    },
+    {
+      "id": "options-title",
+      "t": 41.3,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: the two options"
+    },
+    {
+      "id": "option-a",
+      "t": 42.3,
+      "sfx": "pop-low",
+      "pan": -0.4,
+      "note": "card A"
+    },
+    {
+      "id": "option-b",
+      "t": 43.3,
+      "sfx": "pop-low",
+      "pan": 0.4,
+      "note": "card B"
+    },
+    {
+      "id": "options-note",
+      "t": 45.0,
+      "sfx": "blip",
+      "note": "note under the cards"
+    },
+    {
+      "id": "options-band",
+      "t": 46.6,
+      "sfx": "swish-down",
+      "gain": -3,
+      "note": "detail band settles"
+    },
+    {
+      "id": "seam5",
+      "t": 49.4,
+      "sfx": "swish",
+      "note": "dissolve seam",
+      "seam": "dissolve"
+    },
+    {
+      "id": "wordmark",
+      "t": 50.6,
+      "sfx": "impact-soft",
+      "note": "wordmark lands"
+    },
+    {
+      "id": "cta-sub",
+      "t": 51.8,
+      "sfx": "sparkle",
+      "gain": -4,
+      "note": "promise line"
+    },
+    {
+      "id": "cta-button",
+      "t": 53.0,
+      "sfx": "pop",
+      "note": "button pops"
+    },
+    {
+      "id": "button",
+      "t": 54.6,
+      "sting": "sting-button",
+      "note": "end button"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ This is a [Remotion](https://www.remotion.dev) project for making programmable v
 | `DESIGN.md` | Design rules. Placeholder until the user fills it in. |
 | `src/brand.ts` | Tokens in code — `COLORS`, `FONTS`, `TYPE_SCALE`, canvas size. |
 | `src/load-fonts.ts` | Registers the fonts (`useBrandFonts()`); call it at the top of every composition. |
-| `src/Example.tsx` + `src/example.beats.json` | The worked example: kit background, SplitText, Typed, counter, caretWipe seam, 3 synced cues. |
+| `src/Example.tsx` + `src/example.beats.json` | The worked example: kit background, SplitText, Typed, counter, a slidePush seam (via `BK.seamAt`), 3 synced cues. |
 | `src/Root.tsx` | Registers compositions (the Remotion entry surface). |
 | `src/kit/react.tsx` | React adapters for the shared kit (`useT`, `DesignStage`, `HouseBg`, `Look`, `Svg`, `SplitText`, `Typed`, `SfxTrack`). **New comps use these — never hand-roll easing/idle/camera.** |
 | `src/kit/Upgrade.tsx` | Wrap an existing comp with intro/outro, camera, breath, ambient and preview audio (the retrofit pattern). |

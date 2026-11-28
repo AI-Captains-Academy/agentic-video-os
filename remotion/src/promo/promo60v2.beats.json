@@ -1,0 +1,368 @@
+{
+  "id": "promo60v2",
+  "fps": 30,
+  "duration": 58,
+  "bpm": 110,
+  "cues": [
+    {
+      "id": "tension",
+      "t": 0.3,
+      "sting": "sting-tension",
+      "note": "problem setup under the pain lines"
+    },
+    {
+      "id": "pain-lead",
+      "t": 0.6,
+      "sfx": "swish",
+      "gain": -3,
+      "note": "pain lead line"
+    },
+    {
+      "id": "pain-hit",
+      "t": 2.2,
+      "sfx": "thump",
+      "note": "pain hit line"
+    },
+    {
+      "id": "clutter",
+      "t": 3.3,
+      "sfx": "pop",
+      "pan": 0.4,
+      "gain": -3,
+      "note": "pain chips pile in (8, sound every other)"
+    },
+    {
+      "id": "clutter-b",
+      "t": 3.74,
+      "sfx": "pop",
+      "pan": 0.5,
+      "gain": -4
+    },
+    {
+      "id": "clutter-c",
+      "t": 4.18,
+      "sfx": "pop",
+      "pan": 0.4,
+      "gain": -4
+    },
+    {
+      "id": "clutter-d",
+      "t": 4.62,
+      "sfx": "pop",
+      "pan": 0.6,
+      "gain": -5
+    },
+    {
+      "id": "pain-sub",
+      "t": 5.2,
+      "sfx": "tick-soft",
+      "gain": -3,
+      "note": "pain sub line"
+    },
+    {
+      "id": "bar",
+      "t": 5.7,
+      "sfx": "counter-roll",
+      "gain": -6,
+      "pan": 0.5,
+      "note": "progress fills"
+    },
+    {
+      "id": "stuck",
+      "t": 7.0,
+      "sfx": "error",
+      "pan": 0.5,
+      "note": "progress stalls: stuck"
+    },
+    {
+      "id": "seam1",
+      "t": 8.3,
+      "sfx": "cell-fill",
+      "note": "blockWipe seam (the chips are wiped away)",
+      "seam": "blockWipe"
+    },
+    {
+      "id": "turn-swell",
+      "t": 9.06,
+      "sfx": "rev-swell",
+      "gain": -2,
+      "note": "swell into the turn"
+    },
+    {
+      "id": "turn-a",
+      "t": 9.2,
+      "sfx": "impact-soft",
+      "note": "turn line 1: the product"
+    },
+    {
+      "id": "turn-b",
+      "t": 10.5,
+      "sfx": "sparkle",
+      "gain": -4,
+      "note": "turn line 2: the promise"
+    },
+    {
+      "id": "seam2",
+      "t": 13.2,
+      "sfx": "rev-swell",
+      "note": "glowPush seam (to the hub)",
+      "seam": "glowPush"
+    },
+    {
+      "id": "pieces-title",
+      "t": 13.9,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: how it fits together"
+    },
+    {
+      "id": "hub-in",
+      "t": 15.0,
+      "sfx": "pop-low",
+      "note": "the product in the center"
+    },
+    {
+      "id": "piece1",
+      "t": 15.7,
+      "sfx": "pop",
+      "pan": -0.6,
+      "gain": -3
+    },
+    {
+      "id": "piece2",
+      "t": 16.1,
+      "sfx": "pop",
+      "pan": 0.6,
+      "gain": -3
+    },
+    {
+      "id": "piece3",
+      "t": 16.5,
+      "sfx": "pop",
+      "pan": 0.6,
+      "gain": -3,
+      "vary": 10
+    },
+    {
+      "id": "piece4",
+      "t": 16.9,
+      "sfx": "pop",
+      "pan": -0.6,
+      "gain": -3
+    },
+    {
+      "id": "hub-sub",
+      "t": 17.8,
+      "sfx": "blip",
+      "note": "sub line under the hub"
+    },
+    {
+      "id": "one-line",
+      "t": 19.6,
+      "sfx": "shimmer",
+      "note": "the one-line takeaway"
+    },
+    {
+      "id": "seam3",
+      "t": 22.6,
+      "sfx": "scan",
+      "note": "scanReveal seam (to the features)",
+      "seam": "scanReveal"
+    },
+    {
+      "id": "feat-title",
+      "t": 23.3,
+      "sfx": "swish",
+      "gain": -4,
+      "note": "title: features"
+    },
+    {
+      "id": "feat1",
+      "t": 24.3,
+      "sfx": "pop",
+      "pan": -0.5,
+      "gain": -3,
+      "note": "feature one"
+    },
+    {
+      "id": "feat2",
+      "t": 24.65,
+      "sfx": "pop",
+      "pan": 0,
+      "gain": -3,
+      "note": "feature two"
+    },
+    {
+      "id": "feat3",
+      "t": 25.0,
+      "sfx": "pop",
+      "pan": 0.5,
+      "gain": -3,
+      "note": "feature three"
+    },
+    {
+      "id": "feat4",
+      "t": 25.35,
+      "sfx": "pop",
+      "pan": -0.3,
+      "gain": -3,
+      "note": "feature four"
+    },
+    {
+      "id": "feat5",
+      "t": 25.7,
+      "sfx": "pop-low",
+      "pan": 0.3,
+      "gain": -4,
+      "note": "and more"
+    },
+    {
+      "id": "feat-sub",
+      "t": 27.0,
+      "sfx": "blip-up",
+      "gain": -2,
+      "note": "features sub line"
+    },
+    {
+      "id": "seam4",
+      "t": 30.4,
+      "sfx": "whoosh-deep",
+      "note": "irisTo seam (to the product in action)",
+      "seam": "irisTo"
+    },
+    {
+      "id": "chat-title",
+      "t": 31.1,
+      "sfx": "swish",
+      "gain": -4
+    },
+    {
+      "id": "channel-in",
+      "t": 31.9,
+      "sfx": "pop-low",
+      "note": "channel window"
+    },
+    {
+      "id": "msg-ask",
+      "t": 32.8,
+      "sfx": "notify",
+      "pan": -0.2,
+      "note": "the request arrives"
+    },
+    {
+      "id": "msg-reply",
+      "t": 34.2,
+      "sfx": "notify",
+      "gain": -3,
+      "pan": 0.1,
+      "note": "the reply starts"
+    },
+    {
+      "id": "reply-typing",
+      "t": 34.6,
+      "sfx": "keys-run",
+      "texture": true,
+      "gain": -8
+    },
+    {
+      "id": "reply-done",
+      "t": 37.8,
+      "sfx": "confirm",
+      "note": "check: the result line"
+    },
+    {
+      "id": "seam5",
+      "t": 39.8,
+      "sfx": "swish",
+      "note": "slidePush seam (to the steps)",
+      "seam": "slidePush"
+    },
+    {
+      "id": "proof-title",
+      "t": 40.5,
+      "sfx": "swish",
+      "gain": -4
+    },
+    {
+      "id": "steps",
+      "t": 41.3,
+      "sfx": "tick",
+      "pan": -0.6,
+      "note": "six steps pop (sound every other)"
+    },
+    {
+      "id": "steps-b",
+      "t": 41.86,
+      "sfx": "tick",
+      "pan": 0
+    },
+    {
+      "id": "steps-c",
+      "t": 42.42,
+      "sfx": "tick",
+      "pan": 0.6
+    },
+    {
+      "id": "route",
+      "t": 42.9,
+      "sfx": "scan",
+      "gain": -2,
+      "note": "the route runs through every step"
+    },
+    {
+      "id": "steps-done",
+      "t": 44.9,
+      "sfx": "blip-up",
+      "pan": 0.7,
+      "note": "done badge on the last step"
+    },
+    {
+      "id": "proof-note",
+      "t": 45.6,
+      "sfx": "swish-up",
+      "gain": -3,
+      "note": "note under the steps"
+    },
+    {
+      "id": "seam6",
+      "t": 47.2,
+      "sfx": "swish",
+      "note": "dissolve seam (to the end card)",
+      "seam": "dissolve"
+    },
+    {
+      "id": "wordmark",
+      "t": 48.3,
+      "sfx": "impact-hit",
+      "gain": -2,
+      "note": "the one big reveal"
+    },
+    {
+      "id": "cta-sub",
+      "t": 49.5,
+      "sfx": "sparkle",
+      "gain": -4,
+      "note": "promise line"
+    },
+    {
+      "id": "cta-note",
+      "t": 50.6,
+      "sfx": "tick-soft",
+      "gain": -5,
+      "note": "optional note (empty by default)"
+    },
+    {
+      "id": "cta-button",
+      "t": 51.6,
+      "sfx": "pop",
+      "note": "button"
+    },
+    {
+      "id": "button",
+      "t": 54.4,
+      "sting": "sting-button",
+      "note": "end button"
+    }
+  ],
+  "note": "Seams vary (house rule): each seam cue names its kind; the sound matches it (BK.SEAM_SFX). swish and pop are variant groups (5 each)."
+}

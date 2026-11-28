@@ -70,6 +70,13 @@ function line(syls, o = {}) {
   return voice(end, pitch, amp, o);
 }
 
+/** A rounded pop: a pitch sweep up from `base` by `rise` Hz, decay `tau`, plus a short noise click. */
+function popV(base, rise, tau, seed, clickF = 1800) {
+  const b = stereo(0.16);
+  addMono(b, glide(0.13, (t) => base + rise * Math.min(1, t / 0.022), (t) => adExp(t, 0.001, tau)), 0, 0.9);
+  addMono(b, burst(0.02, { f: clickF, q: 1.2, tau: 0.002, seed }), 0, 0.25);
+  return roomy(b, { wet: 0.12 });
+}
 /** Strummed chord of plucks (mono sum, slight stagger). */
 function strum(notes, dur, o = {}) {
   const out = stereo(dur);
@@ -248,7 +255,36 @@ export const RECIPES = {
     addStereo(b, bells([["G#6", 0.34, 0.14, 0.3]], 2.6, { index: 1.4, tau: 0.6 }), 0, 1);
     return silenceTo(reverb(b, HALL), 2.8);
   } },
+  // ---- variant groups: never the same swish or pop twice in a row (cue "sfx": "swish" / "pop") --------
+  "swish-1": { cat: "whoosh", hit: "peak", desc: "Swish 1 of 5. Use via the variant group: swish.", make: () => roomy(whoosh(0.55, { peakAt: 0.28, fA: 520, fB: 3000, seed: 41 })) },
+  "swish-2": { cat: "whoosh", hit: "peak", desc: "Swish 2 of 5 (brighter, quicker).", make: () => roomy(whoosh(0.46, { peakAt: 0.22, fA: 640, fB: 3800, q: 1.05, panA: -0.5, panB: 0.6, seed: 42 })) },
+  "swish-3": { cat: "whoosh", hit: "peak", desc: "Swish 3 of 5 (darker, longer).", make: () => roomy(whoosh(0.64, { peakAt: 0.36, fA: 380, fB: 2300, q: 0.85, panA: -0.8, panB: 0.5, seed: 43 })) },
+  "swish-4": { cat: "whoosh", hit: "peak", desc: "Swish 4 of 5 (airy, right-leaning).", make: () => roomy(whoosh(0.5, { peakAt: 0.24, fA: 720, fB: 4300, q: 1.15, panA: -0.3, panB: 0.85, seed: 44, lp: 7800 })) },
+  "swish-5": { cat: "whoosh", hit: "peak", desc: "Swish 5 of 5 (soft, rounded).", make: () => roomy(whoosh(0.58, { peakAt: 0.3, fA: 460, fB: 2700, q: 0.9, panA: -0.6, panB: 0.4, seed: 45, lp: 6000 })) },
+  "pop-1": { cat: "pop", hit: "onset", desc: "Pop 1 of 5. Use via the variant group: pop.", make: () => popV(270, 690, 0.034, 51) },
+  "pop-2": { cat: "pop", hit: "onset", desc: "Pop 2 of 5 (higher, tighter).", make: () => popV(360, 860, 0.027, 52) },
+  "pop-3": { cat: "pop", hit: "onset", desc: "Pop 3 of 5 (lower, rounder).", make: () => popV(200, 560, 0.042, 53) },
+  "pop-4": { cat: "pop", hit: "onset", desc: "Pop 4 of 5 (bright click on top).", make: () => popV(300, 780, 0.031, 54, 2600) },
+  "pop-5": { cat: "pop", hit: "onset", desc: "Pop 5 of 5 (soft, short).", make: () => popV(330, 720, 0.024, 55, 1400) },
+  // ---- beds (long, quiet underscores; mix with --bed=<id>) ------------------------------------
+  "bed-lydian-60": { cat: "ambience", hit: 0, desc: "60 s music bed in D Lydian: pad chords every 2 bars + soft pluck eighths. Promo underscore; mix with --bed.", make: () => {
+    const dur = 60, bar = 4 * BEAT, b = stereo(dur + 2);
+    const chords = [["D3", "A3", "C#4", "E4", "F#4"], ["B2", "F#3", "A3", "C#4", "D4"], ["E3", "B3", "D4", "G#4"], ["F#3", "A3", "C#4", "E4"]];
+    const arps = [["D4", "F#4", "A4", "C#5"], ["B3", "D4", "F#4", "A4"], ["E4", "G#4", "B4", "D5"], ["F#4", "A4", "C#5", "E5"]];
+    for (let i = 0, t0 = 0; t0 < dur; i++, t0 += 2 * bar) {
+      const k = i % 4;
+      addStereo(b, pad(chords[k], 2 * bar, { attack: 1.2, release: 1.6, cutoff: 1300 }), t0, 0.5);
+      for (let e = 0; e < 16 && t0 + e * BEAT / 2 < dur; e++) {
+        addMono(b, pluck(noteHz(arps[k][e % 4]), 0.7, { bright: 0.35, decay: 0.993, seed: 60 + e }), t0 + e * BEAT / 2, e % 4 === 0 ? 0.16 : 0.1, e % 2 ? 0.35 : -0.35);
+      }
+    }
+    return reverb(b, { ...ROOM, wet: 0.24, tail: 1.4 });
+  } },
 };
 
 /** Variant groups: a cue can name the group; mix.mjs picks one per cue (no machine-gun repetition). */
-export const VARIANTS = { key: ["key-1", "key-2", "key-3", "key-4", "key-5", "key-6"] };
+export const VARIANTS = {
+  key: ["key-1", "key-2", "key-3", "key-4", "key-5", "key-6"],
+  swish: ["swish-1", "swish-2", "swish-3", "swish-4", "swish-5"],
+  pop: ["pop-1", "pop-2", "pop-3", "pop-4", "pop-5"],
+};

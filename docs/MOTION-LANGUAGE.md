@@ -65,9 +65,11 @@ The viewer must feel the idle motion. The viewer must not watch it.
 
 Every seam gets a transition. A hard cut is correct only on action or as a planned smash cut.
 
+**Switch it up.** Never use the same seam twice in a row, and no seam is the default. Plan a clip's seams with `BK.seamPlan(n)` (it uses every kind in the pool before repeating, never back to back, and leaves `caretWipe` out unless you add it). Write each kind on its seam cue in the beat sheet (`"seam": "blockWipe"`), draw it with `BK.seamAt(kind, p, { colors })`, and give the cue the matching sound from `BK.SEAM_SFX`.
+
 | Seam | When |
 | --- | --- |
-| `caretWipe` | The signature. A block-cursor bar (secondary accent) crosses the frame and reveals the next scene. |
+| `caretWipe` | A block-cursor bar crosses the frame and reveals the next scene. One option, not a default, and not in the default pool. |
 | `blockWipe` | Cells fill the frame, then clear. Good for "the system did a lot of work". |
 | `irisTo` | Close on a focal point, then open the next scene. |
 | `glowPush` | The old scene pushes into an accent bloom. Calm topic changes. |

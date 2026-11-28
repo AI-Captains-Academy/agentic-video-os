@@ -10,7 +10,7 @@
 //    you can SEE that the visual event (reveal, click, land) happens on the cue frame.
 // Writes out/sync/<id>/report.txt and strip.jpg.
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,6 +112,8 @@ const report = `sync-check ${sheet.id} · ${mp}${useStems ? " (per-bus stems)" :
 writeFileSync(join(outDir, "report.txt"), report);
 console.log(report);
 
+const hasMagick = spawnSync("magick", ["-version"]).status === 0;
+const STRIP_FONT = join(root, "remotion/public/fonts/Inter-Medium.ttf");
 if (args.strip && /\.(mp4|mov|webm|mkv)$/i.test(mp)) {
   const fps = sheet.fps || 30, tmp = join(outDir, ".f"); mkdirSync(tmp, { recursive: true });
   const picks = timed.slice(0, +(args.max ?? 12));
@@ -123,11 +125,20 @@ if (args.strip && /\.(mp4|mov|webm|mkv)$/i.test(mp)) {
       execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", t.toFixed(4), "-i", resolve(mp), "-frames:v", "1", "-vf", "scale=384:-1", f]);
       row.push(f);
     }
-    const rf = join(tmp, `row${r}.jpg`);
-    execFileSync("magick", [...row, "+append", "-background", "#0B0D12", "-gravity", "north", "-splice", "0x26", "-fill", "#5B9DFF", "-pointsize", "16", "-annotate", "+0+4", `${c.id} @ ${c.t.toFixed(2)}s  (−2f · cue · +2f)  ${c.sfx || c.sting}`, rf]);
+    const rf = join(tmp, `row${r}.jpg`), label = `${c.id} @ ${c.t.toFixed(2)}s  (−2f · cue · +2f)  ${c.sfx || c.sting}`;
+    if (hasMagick) {
+      execFileSync("magick", [...row, "+append", "-background", "#0B0D12", "-gravity", "north", "-splice", "0x26", "-fill", "#5B9DFF", "-pointsize", "16", "-annotate", "+0+4", label, rf]);
+    } else {
+      // No ImageMagick: the same row with ffmpeg (hstack, a 26 px header, drawtext from a file to avoid escaping).
+      const tf = join(tmp, `row${r}.txt`); writeFileSync(tf, label);
+      execFileSync("ffmpeg", ["-y", "-v", "error", ...row.flatMap((f) => ["-i", f]), "-filter_complex",
+        `[0][1][2]hstack=inputs=3,pad=iw:ih+26:0:26:color=0x0B0D12,drawtext=fontfile=${STRIP_FONT}:textfile=${tf}:x=(w-tw)/2:y=4:fontsize=16:fontcolor=0x5B9DFF`, rf]);
+    }
     rowsImgs.push(rf);
   });
-  execFileSync("magick", [...rowsImgs, "-append", join(outDir, "strip.jpg")]);
+  if (hasMagick) execFileSync("magick", [...rowsImgs, "-append", join(outDir, "strip.jpg")]);
+  else execFileSync("ffmpeg", ["-y", "-v", "error", ...rowsImgs.flatMap((f) => ["-i", f]), "-filter_complex",
+    rowsImgs.length > 1 ? `vstack=inputs=${rowsImgs.length}` : "null", join(outDir, "strip.jpg")]);
   rmSync(tmp, { recursive: true, force: true });
   console.log("strip " + join(outDir, "strip.jpg"));
 }

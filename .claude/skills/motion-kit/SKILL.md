@@ -52,7 +52,9 @@ Combine looks with `BK.merge(a, b, …)`: opacity multiplies, x/y add, scale mul
 **Scene with a seam:**
 
 ```ts
-const seam = BK.caretWipe(BK.seg(t, 4.6, 5.35));
+// Vary seams across a clip (never the same twice in a row): plan with BK.seamPlan(n), store the kind on the cue.
+const kind = "blockWipe"; // from the beat sheet cue: "seam": "blockWipe"
+const seam = BK.seamAt(kind, BK.seg(t, 4.6, 4.6 + BK.SEAM_DUR[kind]), { colors: { accent2: "#7CF2C8" } });
 // outgoing scene wrapper gets seam.out, incoming gets seam.in, draw seam.overlay on top
 ```
 

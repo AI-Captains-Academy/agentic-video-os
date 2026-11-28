@@ -2,6 +2,7 @@
 // broll.mjs — one command from composition to a finished, sound-synced b-roll file.
 //
 //   node tools/broll.mjs remotion <CompositionId> <beats.json> [--name=x] [--scale=1] [--crf=16] [--lufs=-16] [--entry=src/x/index.ts]
+//                                 [--props=instance.props.json] [--bed=<library id>] [--bed-db=-10] [--concurrency=N]
 //   node tools/broll.mjs hf <clip-dir> [--name=x] [--quality=looks] [--lufs=-16] [--resolution=4k] [--fps=24000/1001]
 //   add --skip-render to re-mix only (reuses out/broll/<name>/<name>.silent.mp4) after a sound-only edit
 //
@@ -24,6 +25,7 @@
 // Output: out/broll/<name>/<name>.mp4  (+ .mix.wav, stems/, .cues.csv, sync/report.txt, sync/strip.jpg)
 // Delivered files never overwrite the user's media library; copy them over by hand when approved.
 
+import { availableParallelism } from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -88,7 +90,7 @@ else if (kind === "remotion") {
   const scale = String(args.scale ?? 1);
   // --entry=src/x/index.ts renders from a separate Remotion root (default: the project's src/index.ts)
   const entry = args.entry ? [String(args.entry)] : [];
-  step(`render ${target} (silent, scale ${scale})`, "npx", ["remotion", "render", ...entry, target, silent, "--muted", `--scale=${scale}`, `--crf=${args.crf ?? 16}`, "--concurrency=6", "--log=error"], { cwd: join(root, "remotion") });
+  step(`render ${target} (silent, scale ${scale})`, "npx", ["remotion", "render", ...entry, target, silent, "--muted", `--scale=${scale}`, `--crf=${args.crf ?? 16}`, `--concurrency=${args.concurrency ?? Math.min(6, availableParallelism())}`, ...(args.props ? [`--props=${resolve(String(args.props))}`] : []), "--log=error"], { cwd: join(root, "remotion") });
 } else if (!reuse) {
   step(`render ${basename(target)} (HyperFrames)`, "npx", ["-y", "hyperframes@0.8.150", "render", resolve(target), "-o", silent, "--quality", String(args.quality ?? "looks"), ...(args.resolution ? ["--resolution", String(args.resolution)] : []), ...(args.fps ? ["--fps", String(args.fps)] : [])], { cwd: join(root, "hyperframes") });
 }
@@ -96,7 +98,7 @@ if (!reuse) {
   const dims = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", silent], { encoding: "utf8" }).trim();
   if (+dims.split(",")[0] > 3840) die(`the silent render is ${dims} — over 4K. Check --scale / --resolution.`);
 }
-const mix = step("mix + master + mux", "node", [join(root, "sound/scripts/mix.mjs"), beats, `--video=${silent}`, `--out=${final}`, "--stems", `--lufs=${args.lufs ?? -16}`]);
+const mix = step("mix + master + mux", "node", [join(root, "sound/scripts/mix.mjs"), beats, `--video=${silent}`, `--out=${final}`, "--stems", `--lufs=${args.lufs ?? -16}`, ...(args.bed ? [`--bed=${args.bed}`, `--bed-db=${args["bed-db"] ?? -10}`] : [])]);
 const sync = step("sync-check (+ picture strip)", "node", [join(root, "tools/sync-check.mjs"), beats, final, "--strip", `--frames=${join(outDir, "sync")}`, "--max=16"], { allowFail: true });
 const editGain = +(args["edit-gain"] ?? -15);
 if (editGain !== 0) {

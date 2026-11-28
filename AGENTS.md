@@ -63,6 +63,7 @@ agentic-video-os/
 7. **Venice:** quote first, stay inside `sound/specs/venice.json` `budgetUsd`, log in `sound/raw/ledger.json`. The key lives in env or the gitignored root `.env` (never printed, never committed).
 8. **Licenses:** Openverse sounds carry their license + attribution in the manifest. CC-BY works need a credit line in the shipped video's description.
 9. **After a kit change:** run `node kit/build.mjs`. After a sound change: run `node tools/beats.mjs` on each HyperFrames clip.
+10. **Switch it up.** Vary the transitions: never the same seam twice in a row, and none is the default (`BK.seamPlan`, `BK.seamAt`). Vary the sounds: use the `swish` and `pop` variant groups (5 each), never one file every time.
 
 ## Commands
 

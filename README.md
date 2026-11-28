@@ -51,5 +51,6 @@ For editable b-roll on a DaVinci Resolve timeline (live Fusion comps, not MP4s),
 2. Sound timing comes from the beat sheet only.
 3. Every element has a life (enter → idle → exit). Nothing is still for more than 1 s.
 4. Deliver to `out/broll/`, never into `media/`.
+5. Switch it up: vary transitions and sounds. No seam twice in a row, no single default seam, and variant groups for swishes and pops.
 
 Full details in `AGENTS.md` and `docs/`.

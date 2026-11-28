@@ -1,5 +1,5 @@
 // Example.tsx — the reference composition for the template. It exercises the whole pipeline:
-// kit background, SplitText reveal, Typed label, a counter, a caretWipe seam, and a beat sheet
+// kit background, SplitText reveal, Typed label, a counter, a slidePush seam via BK.seamAt, and a beat sheet
 // with three cues. Render + mix + sync-check it with:
 //   node ../tools/broll.mjs remotion Example src/example.beats.json --scale=0.5
 // (from the workspace root). The cues reference "whoosh-swipe", the one sound seeded in
@@ -19,7 +19,8 @@ export const EXAMPLE_FRAMES = 8 * EXAMPLE_FPS;
 export const Example: React.FC = () => {
   useBrandFonts();
   const t = useT();
-  const seam = BK.caretWipe(BK.seg(t, B("seam"), B("seam") + 0.75));
+  // Any seam kind works here; vary them across a clip (BK.seamPlan). See docs/MOTION-LANGUAGE.md, Law 4.
+  const seam = BK.seamAt("slidePush", BK.seg(t, B("seam"), B("seam") + BK.SEAM_DUR.slidePush));
   const count = Math.round(BK.countTo(t, B("title-in") + 0.6, 1.4, 0, 128));
 
   return (

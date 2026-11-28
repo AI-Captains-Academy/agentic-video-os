@@ -6,7 +6,7 @@
 //   </Upgrade>
 //
 // What it adds (all pure functions of the frame):
-//   - intro: a reveal over the first ~0.9 s ("caret" sweep, "iris", "glow", "rise" or "none")
+//   - intro: a reveal over the first ~0.9 s ("glow" by default, "iris", "caret" sweep, "rise" or "none"). Vary it per comp.
 //   - camera: slow push-in + organic drift on the whole picture, so nothing is ever frozen
 //   - breathe: a 0.6 % scale breath + tiny drift when the old comp holds still
 //   - ambient: drifting dust + grid nodes behind (only shows where the old comp is see-through)
@@ -35,7 +35,7 @@ export const Upgrade: React.FC<{
   audio?: boolean;
   overlay?: React.ReactNode; // drawn above the old comp, below the intro/outro seams (design grid, 1920 wide)
   grid?: { w: number; h: number }; // design grid of the overlay (default 1920x1080)
-}> = ({ sheet, children, intro = "caret", introAt = 0, outro = "dip", camera = {}, focus = "50% 50%", breathe = true, ambient = false, audio = true, overlay, grid }) => {
+}> = ({ sheet, children, intro = "glow", introAt = 0, outro = "dip", camera = {}, focus = "50% 50%", breathe = true, ambient = false, audio = true, overlay, grid }) => {
   const t = useT();
   const { width } = useVideoConfig();
   const dw = grid?.w ?? 1920, dh = grid?.h ?? 1080, s = width / dw;

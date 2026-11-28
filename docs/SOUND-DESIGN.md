@@ -55,7 +55,8 @@ Rules: one sting per clip, two at most (an opener and a button). Stings duck the
 | Swells and risers | Put the cue time on the PEAK. The hit point of a riser is its end. |
 | Sounds that start before 0 | Move the cue so `t ≥ hit` (beats.mjs warns). |
 | Texture cues | Mark them `texture: true`. They are exempt from density warnings and sync-check. |
-| Variants | `"sfx": "key"` picks key-1 … key-6 deterministically, never the same one twice in a row. |
+| Variants | `"sfx": "key"` picks key-1 … key-6 deterministically, never the same one twice in a row. `"swish"` (swish-1 … 5) and `"pop"` (pop-1 … 5) work the same way. |
+| Switch it up | Use the variant groups for every swish and pop. Do not repeat one file on every entrance. Seam sounds follow the seam kind (`BK.SEAM_SFX`). |
 | Pan | Match the sound to where the event is on screen (−1 left … 1 right), subtly. |
 
 ## Mastering
