@@ -1,0 +1,17 @@
+{
+  "name": "agentic-video-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A template workspace for b-roll, explainers, motion graphics, and CTAs with synced sound, built for AI agents to operate.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "doctor": "node tools/doctor.mjs",
+    "setup": "npm --prefix remotion ci && node kit/build.mjs && node sound/scripts/build-library.mjs --synth-only && node tools/doctor.mjs",
+    "sounds": "node sound/scripts/build-library.mjs --synth-only",
+    "example": "node tools/broll.mjs remotion Example remotion/src/example.beats.json --scale=0.5",
+    "stills": "node tools/stills.mjs",
+    "strip-meta": "node tools/strip-meta.mjs"
+  }
+}

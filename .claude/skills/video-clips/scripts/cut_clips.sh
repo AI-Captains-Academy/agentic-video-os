@@ -11,7 +11,7 @@ set -e
 SCR="${SCR:-$(pwd)}"           # working dir (scratchpad)
 V="/path/to/source-video.mp4"  # FILL IN: source video (cp from Downloads/volume first)
 OUT="/path/to/output-dir"      # FILL IN: destination folder
-CARDS="$SCR/cards"             # rendered 1280x720 PNGs, one per clip (Skool only)
+CARDS="$SCR/cards"             # rendered 1280x720 PNGs, one per clip (course lesson clips only)
 
 mkdir -p "$OUT"
 cd "$SCR"

@@ -3,10 +3,10 @@
   "mcp": {
     "davinci-resolve": {
       "type": "local",
-      "enabled": true,
+      "enabled": false,
       "command": [
-        "/Users/jordanurbs/Library/Application Support/davinci-resolve-mcp/venv/bin/python",
-        "/Users/jordanurbs/Library/Application Support/davinci-resolve-mcp/src/server.py"
+        "<path to davinci-resolve-mcp>/venv/bin/python",
+        "<path to davinci-resolve-mcp>/src/server.py"
       ],
       "environment": {
         "RESOLVE_SCRIPT_API": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting",

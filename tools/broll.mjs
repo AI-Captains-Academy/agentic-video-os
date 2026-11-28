@@ -5,6 +5,7 @@
 //                                 [--props=instance.props.json] [--bed=<library id>] [--bed-db=-10] [--concurrency=N]
 //   node tools/broll.mjs hf <clip-dir> [--name=x] [--quality=looks] [--lufs=-16] [--resolution=4k] [--fps=24000/1001]
 //   add --skip-render to re-mix only (reuses out/broll/<name>/<name>.silent.mp4) after a sound-only edit
+//   add --keep-meta to keep the metadata in the delivered .mp4 (by default it is stripped: tools/strip-meta.mjs)
 //
 // Guards (added 2026-10-16, measured on a past batch):
 //   - Remotion: the brand canvas (src/brand.ts) is ALREADY 3840x2160. --scale=1 gives 4K. A scale that would
@@ -22,6 +23,7 @@
 //   2. render the picture SILENT (Remotion --muted / HyperFrames render)
 //   3. mix the beat sheet (sound/scripts/mix.mjs): hit-aligned, mastered, stems, cue CSV, mux
 //   4. sync-check the result (tools/sync-check.mjs, per-bus stems) + a picture strip at the cues
+//   5. strip the delivered .mp4's metadata (stream copy: the picture and sound do not change)
 // Output: out/broll/<name>/<name>.mp4  (+ .mix.wav, stems/, .cues.csv, sync/report.txt, sync/strip.jpg)
 // Delivered files never overwrite the user's media library; copy them over by hand when approved.
 
@@ -105,6 +107,7 @@ if (editGain !== 0) {
   const mixWav = join(outDir, `${name}.mix.wav`), editWav = join(outDir, `${name}.sfx${editGain}dB.wav`);
   if (existsSync(mixWav)) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", mixWav, "-af", `volume=${editGain}dB`, "-c:a", "pcm_s24le", editWav]);
 }
+if (!args["keep-meta"]) step("strip metadata", "node", [join(root, "tools/strip-meta.mjs"), final]);
 const line = (s, re) => (s.match(re) || [""])[0].trim();
 console.log(`\n${final}`);
 console.log("  " + line(mix.stdout, /\d+ cues .*LUFS.*/));

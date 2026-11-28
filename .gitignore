@@ -14,6 +14,8 @@ media/
 # scratch
 .tmp/
 # caches
+__pycache__/
+*.pyc
 .remotion/
 .opencode/node_modules/
 # generated

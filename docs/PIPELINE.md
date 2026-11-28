@@ -37,7 +37,7 @@ You cannot see motion by reading code. Render frames and look at them.
 
 | What | Command |
 | --- | --- |
-| Remotion still | `npx remotion still <Id> out.png --frame=N --scale=0.25` (from `remotion/`) |
+| Remotion stills | `node tools/stills.mjs <Id> --frames=0,30,90 --scale=0.25` (one bundle for all frames; `npx remotion still <Id> out.png --frame=N` re-bundles per frame) |
 | HyperFrames frames | `npm --prefix hyperframes run snapshot -- clips/<name> --at 1.2,3.4` |
 | HyperFrames audit | `npm --prefix hyperframes run check -- clips/<name>` (lint, runtime, layout, motion, contrast) |
 | Layout QA (cheap vision) | `.claude/skills/render-review` (needs `VENICE_API_KEY` in env or root `.env`) |

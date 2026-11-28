@@ -7,19 +7,25 @@ A template workspace for making b-roll, explainer animations, motion graphics, a
 ## Quickstart
 
 ```bash
-cd remotion && npm ci && cd ..     # Remotion deps (also provide esbuild for the kit)
-node kit/build.mjs                 # build the shared kit → hyperframes/lib/bk.js
-node tools/broll.mjs remotion Example remotion/src/example.beats.json --scale=0.5
+npm run doctor      # checks Node 22+, a full ffmpeg, and what still needs building; says how to fix each
+npm run setup       # Remotion deps, the shared kit, and the synth sound library (56 sounds), then the doctor again
+npm run example     # renders the example comp, mixes its beat sheet, proves audio sync, strips metadata
 ```
 
-That renders the example comp, mixes its beat sheet, and proves audio sync — output in `out/broll/example/`.
+The output lands in `out/broll/example/`. On a clean machine `npm run setup` takes a few minutes, mostly `npm ci`. The first render downloads Remotion's headless Chrome.
+
+Look at frames without re-bundling for each one:
+
+```bash
+npm run stills -- Example --frames=0,45,90   # PNGs in out/qa/Example/, one bundle for all of them
+```
 
 ## Make Something
 
 ```bash
 bash tools/new-hf-clip.sh my-clip 10        # scaffold a HyperFrames clip
 node sound/scripts/openverse.mjs search "whoosh"   # find CC-licensed SFX
-node tools/broll.mjs hf hyperframes/clips/my-clip # render + mix + sync-check
+node tools/broll.mjs hf hyperframes/clips/my-clip # render + mix + sync-check + strip metadata
 ```
 
 For editable b-roll on a DaVinci Resolve timeline (live Fusion comps, not MP4s), see `docs/FUSION.md` and the `fusion-broll` skill. For filling b-roll markers across an edited timeline, see the `edit-to-broll` skill.
@@ -41,9 +47,14 @@ For editable b-roll on a DaVinci Resolve timeline (live Fusion comps, not MP4s),
 
 ## Requirements
 
-- Node 22+, ffmpeg + ImageMagick, DaVinci Resolve (for the MCP + Fusion paths), Chrome (Remotion/HyperFrames rendering)
-- `VENICE_API_KEY` in env or a gitignored root `.env` — only for Venice generation and vision QA
-- No key needed for: both renderers, the kit, Openverse sourcing, synth sounds, mixing, sync-check
+- Node 22+.
+- A full ffmpeg build, with ffprobe, on your PATH. Remotion's bundled ffmpeg is not enough: the mixer reads raw float audio (`f32le`), which it cannot write. `npm run doctor` checks this.
+- Chrome for rendering: Remotion downloads its own headless Chrome on the first render. On a minimal Linux server it needs a few system libraries; Remotion's docs list them.
+- Optional: ImageMagick (the sync-check strip falls back to ffmpeg), DaVinci Resolve (the MCP and Fusion paths; point `opencode.json` at your install and set `"enabled": true`).
+- `VENICE_API_KEY` in env or a gitignored root `.env`, only for Venice generation and vision QA.
+- No key needed for: both renderers, the kit, Openverse sourcing, synth sounds, mixing, sync-check.
+
+Delivered `.mp4` files have their metadata stripped (titles, comments, creation times, encoder tags), because some platforms reject uploads that carry it. Pass `--keep-meta` to `tools/broll.mjs` to keep it, or strip any file yourself: `npm run strip-meta -- <file.mp4|file.png>`.
 
 ## Rules Of The House
 

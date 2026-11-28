@@ -40,7 +40,7 @@ The kit ships with a neutral dark-mode starter palette (slate ground `#0B0D12`, 
 ```
 agentic-video-os/
 ├── AGENTS.md                 ← this file
-├── opencode.json             ← DaVinci Resolve MCP config (macOS paths — adjust per machine)
+├── opencode.json             ← DaVinci Resolve MCP config (off by default: set your paths, then "enabled": true)
 ├── docs/                     ← knowledge: motion language, sound design, framework choice, pipeline, learnings, AI generation
 ├── kit/                      ← shared motion + recipes + Fusion emitter + cue kit (TypeScript, pure functions of time) → dist/bk.js for HyperFrames
 ├── remotion/                 ← Remotion project (tokens, fonts, kit adapters, Upgrade wrapper, Example comp, your comps)
@@ -69,6 +69,10 @@ agentic-video-os/
 
 ```bash
 node kit/build.mjs                                              # rebuild the kit (also copies bk.js into hyperframes/lib)
+node tools/doctor.mjs                                           # machine check: Node, full ffmpeg (f32le), deps, kit, sounds
+node tools/stills.mjs <CompId> --frames=0,30,90 [--scale=0.25]  # QA stills from ONE bundle → out/qa/<CompId>/
+node tools/strip-meta.mjs <file.mp4|file.png>                   # strip metadata in place (broll.mjs does it on delivery)
+node sound/scripts/build-library.mjs --synth-only               # build the synth half of the sound library (first run)
 node tools/broll.mjs remotion <CompId> <beats.json> [--scale=0.5]   # render + mix + sync-check (Remotion)
 node tools/broll.mjs hf hyperframes/clips/<name>                    # same (HyperFrames)
 node tools/beats.mjs <beats.json | clip-dir>                    # validate a beat sheet (+ HF audio tags)
@@ -95,10 +99,9 @@ npm --prefix hyperframes run preview                            # HyperFrames St
 ## First Run
 
 ```bash
-cd remotion && npm ci            # kit build + renders need these deps (esbuild included)
-cd ..
-node kit/build.mjs               # build the shared kit
-node tools/broll.mjs remotion Example remotion/src/example.beats.json --scale=0.5
+npm run doctor     # Node 22+, a full ffmpeg (f32le), deps, kit, sound library: says how to fix each gap
+npm run setup      # remotion deps + kit build + synth sound library, then the doctor again
+npm run example    # render + mix + sync-check + metadata strip → out/broll/example/
 ```
 
 ## Git

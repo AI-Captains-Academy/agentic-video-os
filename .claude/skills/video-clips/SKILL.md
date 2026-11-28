@@ -1,12 +1,12 @@
 ---
 name: video-clips
-description: This skill should be used when cutting a long video into clips — Skool lesson clips, X-thread video cuts, "chop the file so we have video for each section", "cut the clips for the x thread", "quick snip of the part where I say…", or splitting a workshop/tutorial recording by its SRT. Covers timecode derivation from the real SRT, sentence-snapped cut points, the proven ffmpeg intro-card + re-encode + concat recipe, and burned-in subtitle styling.
+description: This skill should be used when cutting a long video into clips — course lesson clips, X-thread video cuts, "chop the file so we have video for each section", "cut the clips for the x thread", "quick snip of the part where I say…", or splitting a workshop/tutorial recording by its SRT. Covers timecode derivation from the real SRT, sentence-snapped cut points, the proven ffmpeg intro-card + re-encode + concat recipe, and burned-in subtitle styling.
 version: 1.0.0
 ---
 
 # Video Clips — cut a long video into lesson/thread clips
 
-The recurring job: the user hands over a video file (usually in `~/Downloads/` or an external volume) plus its `.srt`, and wants it split into clips — for Skool lessons, for X-thread video posts, or a one-off snip ("the part where I say…").
+The recurring job: the user hands over a video file (usually in `~/Downloads/` or an external volume) plus its `.srt`, and wants it split into clips — for course lessons, for X-thread video posts, or a one-off snip ("the part where I say…").
 
 ## Non-negotiable rules (each one cost a redo once)
 
@@ -23,9 +23,9 @@ Use `scripts/cut_clips.sh` in this skill — it is the proven recipe (2-second t
 
 - Body segments are **re-encoded** (30 fps / yuv420p / 48 kHz stereo) — stream-copying cuts lands on non-keyframes and breaks concat.
 - Intro cards are optional: for X-thread cuts and one-off snips, skip the card (`cut_one` has a `--no-card` mode).
-- Output naming: `<lesson-number>-<slug>.mp4` for Skool (e.g. `2.5.3-intro-to-agents.mp4`), `<post-number>-<slug>.mp4` for thread cuts.
+- Output naming: `<lesson-number>-<slug>.mp4` for course lessons (e.g. `2.5.3-intro-to-agents.mp4`), `<post-number>-<slug>.mp4` for thread cuts.
 
-## Title cards (Skool clips only)
+## Title cards (course lesson clips only)
 
 Use your own card template — a simple branded HTML page rendered to PNG via headless Chrome works well. Render at 1280×720 PNG per card, then feed to the cut script.
 
@@ -41,7 +41,7 @@ Slice the master SRT per clip first (shift timestamps by the clip's start offset
 
 ## Destinations
 
-- Skool lesson clips → your course-content folder (e.g. `content/skool/<module-slug>/clips/`)
+- Course lesson clips → your course-content folder (e.g. `content/course/<module-slug>/clips/`)
 - X-thread cuts → next to the thread draft (e.g. `content/<slug>/x/clips/`, referenced from the thread, one clip per post where it fits)
 - One-off snips → wherever the user says; default next to the source video.
 
