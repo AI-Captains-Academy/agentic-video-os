@@ -22,6 +22,11 @@ if (!id || (!args.frames && !args.every)) {
   console.error("usage: stills.mjs <CompositionId> --frames=0,30,90 | --every=N  [--scale=0.25] [--entry=src/index.ts] [--props=x.json] [--out=dir]");
   process.exit(2);
 }
+const every = args.every === undefined ? undefined : Number(args.every);
+if (every !== undefined && (typeof args.every !== "string" || !Number.isInteger(every) || every <= 0)) {
+  console.error(`✗ --every needs a whole number of frames above 0, got ${args.every}`);
+  process.exit(2);
+}
 
 const req = createRequire(join(root, "remotion/package.json"));
 let bundler, renderer;
@@ -43,8 +48,8 @@ const t0 = Date.now();
 const serveUrl = await bundler.bundle({ entryPoint: entry, onProgress: () => {} });
 const composition = await renderer.selectComposition({ serveUrl, id, inputProps });
 const last = composition.durationInFrames - 1;
-const frames = args.every
-  ? Array.from({ length: Math.floor(last / +args.every) + 1 }, (_, i) => i * +args.every)
+const frames = every
+  ? Array.from({ length: Math.floor(last / every) + 1 }, (_, i) => i * every)
   : String(args.frames).split(",").map((f) => +f.trim());
 const bad = frames.filter((f) => !Number.isInteger(f) || f < 0 || f > last);
 if (bad.length) { console.error(`✗ frame(s) ${bad.join(", ")} outside 0–${last} for ${id}`); process.exit(2); }

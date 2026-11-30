@@ -4,6 +4,14 @@ A template workspace for making b-roll, explainer animations, motion graphics, a
 
 **Brand-neutral by design.** It ships with a neutral starter palette and no brand rules. Set your own look in `remotion/DESIGN.md` and the token files it lists.
 
+## Why Use It
+
+- **Your agent runs the pipeline.** `AGENTS.md` and the skills in `.claude/skills/` tell a coding agent how to plan a clip, build it, look at it, then render and mix it. You describe the shot.
+- **Sound lands on the beat.** Every cue comes from one beat sheet, and `tools/broll.mjs` ends every render with a sync check.
+- **Two renderers, one look.** Remotion and HyperFrames share the motion kit, so a recipe works in both.
+- **No key to start.** Both renderers, the kit, the synth sounds, Openverse sourcing, mixing, and the sync check run without an API key.
+- **Made for the edit.** Deliver MP4s, or editable Fusion comps on a DaVinci Resolve timeline.
+
 ## Quickstart
 
 ```bash
