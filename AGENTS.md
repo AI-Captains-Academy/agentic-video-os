@@ -12,6 +12,7 @@ For any "make / upgrade / animate / add sound" request, load the **`broll-direct
 
 | Task | Read | Skill |
 | --- | --- | --- |
+| "Let's set this up", "set it up", "install it", or this studio's link with a setup request | "First Run", below | — |
 | Make or upgrade b-roll (any) | `docs/PIPELINE.md` | `broll-director` |
 | Fill b-roll markers in a Resolve edit (timings → build → place → handoff zip) | `docs/BUILDER-BRIEF.md` | `edit-to-broll` |
 | Reuse a drawing (cards, chips, pages, gates, bars…) | `docs/RECIPES.md` | `motion-kit` |
@@ -39,6 +40,7 @@ The kit ships with a neutral dark-mode starter palette (slate ground `#0B0D12`, 
 ```
 agentic-video-os/
 ├── AGENTS.md                 ← this file
+├── CLAUDE.md                 ← one line that makes Claude Code read this file
 ├── opencode.json             ← DaVinci Resolve MCP config (off by default: set your paths, then "enabled": true)
 ├── docs/                     ← knowledge: motion language, sound design, framework choice, pipeline, learnings, AI generation
 ├── kit/                      ← shared motion + recipes + Fusion emitter + cue kit (TypeScript, pure functions of time) → dist/bk.js for HyperFrames
@@ -96,6 +98,16 @@ npm --prefix hyperframes run preview                            # HyperFrames St
 ```
 
 ## First Run
+
+When the user says "let's set this up", "set it up", or "install it", or pastes this studio's link and asks for setup, do these steps in order.
+
+1. **Get a copy.** If you are not inside a copy of this studio yet, ask where to put it (suggest `~/agentic-video-os`), run `git clone https://github.com/AI-Captains-Academy/agentic-video-os <folder>`, and work inside that folder from then on. If the opening question (below) has not been asked yet, ask it now, before step 2.
+2. **Check the machine:** `npm run doctor`. It checks Node 22+ and a full ffmpeg, and says how to fix each gap. If something is missing, tell the user the fix in plain words, and ask before you install anything.
+3. **Install:** `npm run setup`. It takes a few minutes, mostly downloads. Before you run it, tell the user it installs Remotion, which is free for individuals, non-profits, and companies with up to 3 employees; other companies need a Remotion Company License (`remotion.dev/license`).
+4. **Prove it works:** `npm run example`. It renders the example clip, mixes its sound, and checks the sync. Tell the user the file is in `out/broll/example/`.
+5. **Hand over.** Tell the user to start their agent inside the studio's folder next time, so it reads this manual. Then ask what clip they want first, and load `broll-director`.
+
+If a step fails, show the error in one or two lines, with the doctor's advice. Do not guess a fix.
 
 ```bash
 npm run doctor     # Node 22+, a full ffmpeg (f32le), deps, kit, sound library: says how to fix each gap
