@@ -14,6 +14,10 @@ A template workspace for making b-roll, explainer animations, motion graphics, a
 
 ## Quickstart
 
+**With your agent:** paste this repo's link into your AI agent and say "let's set this up". It follows the First Run steps in `AGENTS.md`: a checkup, the install, and a first example clip.
+
+Or run the three commands yourself:
+
 ```bash
 npm run doctor      # checks Node 22+, a full ffmpeg, and what still needs building; says how to fix each
 npm run setup       # Remotion deps, the shared kit, the synth sound library (56 sounds), and Remotion's agent skills, then the doctor again
@@ -43,6 +47,7 @@ For editable b-roll on a DaVinci Resolve timeline (live Fusion comps, not MP4s),
 | Path | What |
 | --- | --- |
 | `AGENTS.md` | The agent operating manual — **start here** |
+| `CLAUDE.md` | One line that makes Claude Code read `AGENTS.md` |
 | `docs/` | Pipeline, motion language, sound design, recipes, Fusion contract, measured gotchas |
 | `kit/` | Shared motion/recipe/cue kit (pure functions of time) |
 | `remotion/` | Remotion project (tokens, fonts, kit adapters, example comp) |
