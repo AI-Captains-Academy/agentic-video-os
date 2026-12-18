@@ -28,3 +28,5 @@ out/
 # Remotion's agent skills: npm run setup installs them from Remotion (Remotion License). Never commit or share them.
 /.claude/skills/remotion-*/
 /skills-lock.json
+# the user's local answer and the FYI switch (AGENTS.md, The Opening Question And The FYI Line)
+.workspace/
