@@ -6,7 +6,7 @@ These skills are copied from the open-source HyperFrames repository. Do not edit
 | --- | --- |
 | Source | `github.com/heygen-com/hyperframes`, folder `skills/` |
 | Commit | `8b27935e8ce336ca7bc3873c0850b5a32dcd32cf` (2026-10-12) |
-| License | Apache-2.0 |
+| License | Apache-2.0 (full text: `LICENSE` in this folder) |
 | CLI version pinned in this workspace | `hyperframes@0.8.150` |
 | Skills copied | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-cli`, `hyperframes-keyframes`, `hyperframes-audio`, `hyperframes-creative`, `hyperframes-registry`, `motion-graphics`, `remotion-to-hyperframes` |
 

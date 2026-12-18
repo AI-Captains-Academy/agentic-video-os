@@ -73,3 +73,41 @@ Delivered `.mp4` files have their metadata stripped (titles, comments, creation 
 5. Switch it up: vary transitions and sounds. No seam twice in a row, no single default seam, and variant groups for swishes and pops.
 
 Full details in `AGENTS.md` and `docs/`.
+
+## License
+
+MIT, see `LICENSE`. The fonts, the HyperFrames skills, and one bundled sound come from others and keep their own licenses: see `THIRD_PARTY_NOTICES.md`.
+
+Remotion, which `npm run setup` installs, is not MIT. It is free for individuals, for companies with up to 3 employees, and for non-profits. Other companies need a Remotion Company License (`remotion.dev/license`).
+
+## Enhance Your Studio
+
+These optional add-ons give your agent more to work with. None ships with this studio: each one is someone else's project, with its own terms, and you install it from its own page.
+
+| Add-On | What It Adds | Terms | Needs |
+| --- | --- | --- | --- |
+| [Tesseract](https://github.com/mirage-hq/Tesseract), by Mirage | Edits footage into a finished video, and makes editable motion graphics, in a local engine | Mirage's own terms: free to use, but a business with US$1M or more a year in revenue needs Mirage's agreement for business use. You may not share copies. | Nothing to start |
+| [Remotion Agent Skills](https://github.com/remotion-dev/skills) | Remotion's own know-how for your agent: best practices, captions, rendering | Remotion's; the Remotion license above applies | Nothing extra |
+| [MCP For Blender](https://github.com/ahujasid/mcp-for-blender) | Lets your agent build, light, and render 3D scenes in Blender | GPL-3.0 | Blender; keys only for its optional AI 3D-model makers |
+| [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), by Kyutai | Voiceover made on your own computer, no graphics card needed | MIT; each voice has its own license | Nothing for the built-in voices |
+| [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) | Music made on your own computer, from 10 seconds to 10 minutes | MIT | Best with a graphics card (GPU) |
+
+To add them, open your agent in this folder and paste this. Delete the lines you don't want.
+
+```text
+Add these optional add-ons to this video studio, one at a time.
+For each one: read its README and license at the link. Tell me in one line what it adds, its terms, and what it needs (keys, apps, a graphics card). Ask me before you install anything, and before you change anything outside this folder.
+Install it the way its README says for the agent you are. Then add a row for it to the Start Here table in AGENTS.md, and run one short test that shows it works.
+Keep the add-ons' own files out of any copy of this studio you share: each has its own terms.
+
+https://github.com/mirage-hq/Tesseract
+https://github.com/remotion-dev/skills
+https://github.com/ahujasid/mcp-for-blender
+https://github.com/kyutai-labs/pocket-tts
+https://github.com/ACE-Music/ACE-Step-1.5
+```
+
+## Made By AI Captains
+
+Agentic Video OS is free, from AI Captains.
+Building with AI is better with a crew. Join the crew: [aicaptains.academy](https://aicaptains.academy)

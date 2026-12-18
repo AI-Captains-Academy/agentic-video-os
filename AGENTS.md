@@ -26,8 +26,7 @@ For any "make / upgrade / animate / add sound" request, load the **`broll-direct
 | Cut a long video into clips (SRT-driven, ffmpeg) | — | `video-clips` |
 | Callout chips + roadmap overlay on a talking-head edit | — | `video-callouts` |
 | Self-typing terminal clip | — | `terminal-video` |
-| Edit footage into a finished video (local engine) | — | `tesseract-video` |
-| Motion graphics, lower thirds, overlays (local engine) | — | `tesseract-motion` |
+| Optional add-ons, not included (Mirage's Tesseract engine and others) | `README.md`, "Enhance Your Studio" | The user installs each from its own repo, under its own terms |
 | NLE: edit, color, Fairlight audio, Fusion, render | — | `davinci-resolve` MCP (set up in `opencode.json`) |
 | Something broke or looks wrong | `docs/LEARNINGS.md` | — |
 
@@ -47,7 +46,7 @@ agentic-video-os/
 ├── hyperframes/              ← HyperFrames project (lib/, assets/, templates/, clips/<name>/)
 ├── sound/                    ← library/ (your sourced sounds + manifest.json), scripts/ (openverse, synth, venice, build, mix), specs/, raw/
 ├── tools/                    ← broll.mjs (one-command pipeline), beats.mjs, sync-check.mjs, sound-sheet.mjs, new-hf-clip.sh, contact-sheet.sh, edit/ (edit-timings + placement + handoff), fusion/ (comp builder, placer, sync, layer renderer, proofs)
-├── .claude/skills/           ← broll-director, edit-to-broll, fusion-broll, motion-kit, sound-sourcing, sfx-sync, hyperframes-clip, render-review, hyperframes-vendor/, video-clips, video-callouts, terminal-video, tesseract-motion, tesseract-video
+├── .claude/skills/           ← broll-director, edit-to-broll, fusion-broll, motion-kit, sound-sourcing, sfx-sync, hyperframes-clip, render-review, hyperframes-vendor/, video-clips, video-callouts, terminal-video
 ├── media/                    ← your footage library (not in git, never written by agents)
 └── out/                      ← every render and QA image (not in git)
 ```
