@@ -19,7 +19,7 @@ For any "make / upgrade / animate / add sound" request, load the **`broll-direct
 | Sound effects, stings, sync, stems, VO duck | `docs/SOUND-DESIGN.md` | `sfx-sync` |
 | Find, make or generate a sound (Openverse → synth → Venice) | `docs/SOUND-DESIGN.md` | `sound-sourcing` |
 | A HyperFrames clip | `docs/FRAMEWORK-CHOICE.md` | `hyperframes-clip` (+ `hyperframes-vendor/`) |
-| A Remotion comp | `remotion/AGENTS.md` | `motion-kit` |
+| A Remotion comp | `remotion/AGENTS.md` | `motion-kit` (+ Remotion's `remotion-*` skills, which `npm run setup` installs) |
 | Layout QA of rendered frames | `docs/LEARNINGS.md` | `render-review` |
 | Editable (live Fusion) b-roll on the Resolve timeline: spec → build → place → sync → handoff | `docs/FUSION.md` (contract) | `fusion-broll` |
 | Fusion internals (`BK.fusion.toFusion`, recipe ports `BK.fusion.ports`, movie layers `BK.fusion.movieLayer`) | `docs/FUSION.md` | — |
@@ -99,7 +99,7 @@ npm --prefix hyperframes run preview                            # HyperFrames St
 
 ```bash
 npm run doctor     # Node 22+, a full ffmpeg (f32le), deps, kit, sound library: says how to fix each gap
-npm run setup      # remotion deps + kit build + synth sound library, then the doctor again
+npm run setup      # remotion deps + kit build + synth sound library + Remotion's agent skills, then the doctor again
 npm run example    # render + mix + sync-check + metadata strip → out/broll/example/
 ```
 

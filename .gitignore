@@ -25,3 +25,6 @@ hyperframes/lib/manifest.js
 **/snapshots/
 **/beats.js
 out/
+# Remotion's agent skills: npm run setup installs them from Remotion (Remotion License). Never commit or share them.
+/.claude/skills/remotion-*/
+/skills-lock.json
