@@ -110,4 +110,4 @@ https://github.com/ACE-Music/ACE-Step-1.5
 ## Made By AI Captains
 
 Agentic Video OS is free, from AI Captains.
-Building with AI is better with a crew. Join the crew: [aicaptains.academy](https://aicaptains.academy)
+Building with AI is better with a crew. Join the crew: [aicaptains.ai](https://aicaptains.ai)
