@@ -16,7 +16,7 @@ A template workspace for making b-roll, explainer animations, motion graphics, a
 
 ```bash
 npm run doctor      # checks Node 22+, a full ffmpeg, and what still needs building; says how to fix each
-npm run setup       # Remotion deps, the shared kit, and the synth sound library (56 sounds), then the doctor again
+npm run setup       # Remotion deps, the shared kit, the synth sound library (56 sounds), and Remotion's agent skills, then the doctor again
 npm run example     # renders the example comp, mixes its beat sheet, proves audio sync, strips metadata
 ```
 
@@ -80,6 +80,8 @@ MIT, see `LICENSE`. The fonts, the HyperFrames skills, and one bundled sound com
 
 Remotion, which `npm run setup` installs, is not MIT. It is free for individuals, for companies with up to 3 employees, and for non-profits. Other companies need a Remotion Company License (`remotion.dev/license`).
 
+Setup also installs Remotion's own agent skills from `remotion-dev/skills` into `.claude/skills/remotion-*/`, under the same Remotion License. They are not part of this repo, and `.gitignore` keeps them out of git: don't share them in a copy of this studio. To refresh them, run `npm run remotion-skills`.
+
 ## Enhance Your Studio
 
 These optional add-ons give your agent more to work with. None ships with this studio: each one is someone else's project, with its own terms, and you install it from its own page.
@@ -87,7 +89,6 @@ These optional add-ons give your agent more to work with. None ships with this s
 | Add-On | What It Adds | Terms | Needs |
 | --- | --- | --- | --- |
 | [Tesseract](https://github.com/mirage-hq/Tesseract), by Mirage | Edits footage into a finished video, and makes editable motion graphics, in a local engine | Mirage's own terms: free to use, but a business with US$1M or more a year in revenue needs Mirage's agreement for business use. You may not share copies. | Nothing to start |
-| [Remotion Agent Skills](https://github.com/remotion-dev/skills) | Remotion's own know-how for your agent: best practices, captions, rendering | Remotion's; the Remotion license above applies | Nothing extra |
 | [MCP For Blender](https://github.com/ahujasid/mcp-for-blender) | Lets your agent build, light, and render 3D scenes in Blender | GPL-3.0 | Blender; keys only for its optional AI 3D-model makers |
 | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), by Kyutai | Voiceover made on your own computer, no graphics card needed | MIT; each voice has its own license | Nothing for the built-in voices |
 | [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) | Music made on your own computer, from 10 seconds to 10 minutes | MIT | Best with a graphics card (GPU) |
@@ -101,7 +102,6 @@ Install it the way its README says for the agent you are. Then add a row for it 
 Keep the add-ons' own files out of any copy of this studio you share: each has its own terms.
 
 https://github.com/mirage-hq/Tesseract
-https://github.com/remotion-dev/skills
 https://github.com/ahujasid/mcp-for-blender
 https://github.com/kyutai-labs/pocket-tts
 https://github.com/ACE-Music/ACE-Step-1.5

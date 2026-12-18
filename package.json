@@ -8,7 +8,8 @@
   },
   "scripts": {
     "doctor": "node tools/doctor.mjs",
-    "setup": "npm --prefix remotion ci && node kit/build.mjs && node sound/scripts/build-library.mjs --synth-only && node tools/doctor.mjs",
+    "setup": "npm --prefix remotion ci && node kit/build.mjs && node sound/scripts/build-library.mjs --synth-only && node tools/remotion-skills.mjs && node tools/doctor.mjs",
+    "remotion-skills": "node tools/remotion-skills.mjs",
     "sounds": "node sound/scripts/build-library.mjs --synth-only",
     "example": "node tools/broll.mjs remotion Example remotion/src/example.beats.json --scale=0.5",
     "stills": "node tools/stills.mjs",

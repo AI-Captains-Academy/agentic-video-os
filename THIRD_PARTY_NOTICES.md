@@ -14,12 +14,14 @@ Agentic Video OS is MIT-licensed (see `LICENSE`). The parts below come from othe
 
 The 56 synth sounds that `npm run setup` adds to `sound/library/` are made by this repository's own code, under its MIT license.
 
-## Installed At Setup, Not Bundled
+## Installed Or Downloaded, Not Bundled
 
 | Part | License |
 | --- | --- |
 | Remotion (`remotion`, `@remotion/*`) | Remotion License, not an open-source license. Free for individuals, for-profit companies with up to 3 employees, and non-profits. Other companies need a Remotion Company License. Terms: `remotion.dev/license`. |
-| HyperFrames CLI (`hyperframes`) | Apache License 2.0 |
+| Remotion's agent skills (`remotion-dev/skills`, part of `@remotion/skills`), which `npm run setup` installs into `.claude/skills/remotion-*/` | Remotion License, as Remotion above. Gitignored; never part of this repository. |
+| The `skills` installer (`skills@1.5.26`), which `npm run setup` runs to install them | MIT |
+| HyperFrames CLI (`hyperframes@0.8.150`), which `npx` downloads the first time a HyperFrames script runs | Apache License 2.0 |
 | Other npm packages | Each package's own license, listed in the `package-lock.json` files |
 
 ## Not Included
